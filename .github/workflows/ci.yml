@@ -1,0 +1,45 @@
+
+name: IT Helpdesk CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    name: Build and Test PHP Application
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - name: Check PHP version
+        run: php --version
+
+      - name: Validate PHP syntax
+        run: |
+          find . -path ./vendor -prune -o \
+          -name "*.php" -type f -print0 |
+          xargs -0 -n1 php -l
+
+      - name: Validate database schema
+        run: test -s database/schema.sql
+
+      - name: Validate application entry point
+        run: test -s index.php
+
+      - name: Build completed
+        run: echo "IT Helpdesk build completed successfully"
