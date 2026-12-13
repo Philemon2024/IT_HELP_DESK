@@ -12,8 +12,7 @@ on:
 
 jobs:
   build-and-test:
-    name: Build and Test PHP Application
-
+    name: Build and Automated Testing
     runs-on: ubuntu-latest
 
     steps:
@@ -29,17 +28,23 @@ jobs:
       - name: Check PHP version
         run: php --version
 
-      - name: Validate PHP syntax
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Validate Composer
+        run: composer validate
+
+      - name: Check PHP syntax
         run: |
           find . -path ./vendor -prune -o \
           -name "*.php" -type f -print0 |
           xargs -0 -n1 php -l
 
+      - name: Run PHPUnit tests
+        run: vendor/bin/phpunit tests
+
       - name: Validate database schema
         run: test -s database/schema.sql
 
-      - name: Validate application entry point
-        run: test -s index.php
-
-      - name: Build completed
-        run: echo "IT Helpdesk build completed successfully"
+      - name: Build successful
+        run: echo "All automated checks passed!"
