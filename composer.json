@@ -1,4 +1,13 @@
+
+
 {
+
+
+"name": "philemon/it-helpdesk",
+    "description": "PHP and MySQL IT Helpdesk application with automated CI/CD testing",
+    "type": "project",
+    "license": "proprietary",
+
     "require-dev": {
         "phpunit/phpunit": "^11.5"
     }
